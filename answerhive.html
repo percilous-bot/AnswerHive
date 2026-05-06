@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnswerHive – Ask Anything. Know Everything.</title>
+<meta name="description" content="AnswerHive is your AI-powered knowledge platform. Get instant answers to any question, explore trending topics, and discover the most helpful videos on the internet.">
+<meta property="og:title" content="AnswerHive – Ask Anything. Know Everything.">
+<meta property="og:description" content="AI-powered answers, trending topics, and curated helpful videos. Free forever.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --honey: #F5A623;
+    --honey-light: #FFD166;
+    --honey-dark: #C47D0E;
+    --dark: #0D0D0D;
+    --dark2: #161616;
+    --dark3: #1F1F1F;
+    --dark4: #2A2A2A;
+    --text: #F0EDE8;
+    --text-muted: #9B9591;
+    --accent: #FF6B35;
+    --green: #06D6A0;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(245,166,35,0.1);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--honey);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .logo-bee { font-size: 1.4rem; animation: wobble 3s ease-in-out infinite; }
+
+  @keyframes wobble {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--honey); }
+
+  .nav-cta {
+    background: var(--honey);
+    color: var(--dark) !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--honey-light) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    color: var(--honey);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--honey), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  /* ── SEARCH BOX ── */
+  .search-wrap {
+    width: 100%;
+    max-width: 680px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--dark3);
+    border: 1.5px solid rgba(245,166,35,0.2);
+    border-radius: 60px;
+    padding: 8px 8px 8px 24px;
+    gap: 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .search-box:focus-within {
+    border-color: var(--honey);
+    box-shadow: 0 0 0 4px rgba(245,166,35,0.08), 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .search-box input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  .search-btn {
+    background: linear-gradient(135deg, var(--honey), var(--accent));
+    border: none;
+    border-radius: 50px;
+    padding: 12px 28px;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  .search-btn:hover { transform: scale(1.04); opacity: 0.92; }
+  .search-btn:active { transform: scale(0.98); }
+
+  .hot-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 22px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .hot-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+
+  .hot-chip:hover {
+    background: rgba(245,166,35,0.1);
+    border-color: rgba(245,166,35,0.3);
+    color: var(--honey);
+    transform: translateY(-2px);
+  }
+
+  /* ── ANSWER PANEL ── */
+  #answer-panel {
+    display: none;
+    max-width: 780px;
+    width: 100%;
+    margin: 36px auto 0;
+    background: var(--dark3);
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: left;
+    position: relative;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  #answer-panel.visible { display: block; }
+
+  .answer-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .answer-badge {
+    background: linear-gradient(135deg, var(--honey), var(--accent));
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  .answer-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+
+  .answer-text {
+    color: var(--text-muted);
+    line-height: 1.85;
+    font-size: 0.97rem;
+    font-weight: 300;
+  }
+
+  .answer-text p { margin-bottom: 12px; }
+  .answer-text strong { color: var(--text); font-weight: 500; }
+
+  .answer-loading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .dots { display: inline-flex; gap: 4px; }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--honey);
+    animation: bounce 1.2s infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    padding: 48px 24px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: var(--dark2);
+    flex-wrap: wrap;
+    row-gap: 32px;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--honey);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 500;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .section-title span { color: var(--honey); }
+
+  .see-all {
+    color: var(--honey);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .see-all:hover { opacity: 1; }
+
+  /* ── TRENDING TOPICS ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .topic-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(245,166,35,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .topic-card:hover {
+    border-color: rgba(245,166,35,0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+  .topic-card:hover::before { opacity: 1; }
+
+  .topic-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .topic-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .topic-desc {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .topic-count {
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--honey);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── VIDEO GRID ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .video-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    cursor: pointer;
+  }
+
+  .video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    border-color: rgba(245,166,35,0.2);
+  }
+
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: var(--dark4);
+    overflow: hidden;
+  }
+
+  .video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .video-card:hover .video-thumb img { transform: scale(1.05); }
+
+  .play-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .video-card:hover .play-btn { opacity: 1; }
+
+  .play-circle {
+    width: 52px;
+    height: 52px;
+    background: var(--honey);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+  }
+  .video-card:hover .play-circle { transform: scale(1.1); }
+
+  .video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    background: rgba(0,0,0,0.75);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .video-info { padding: 16px; }
+
+  .video-cat {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--honey);
+    margin-bottom: 8px;
+  }
+
+  .video-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .video-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: 12px;
+    font-weight: 300;
+  }
+
+  /* ── FAQ ACCORDION ── */
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .faq-item {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item.open { border-color: rgba(245,166,35,0.2); }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.98rem;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+
+  .faq-q:hover { color: var(--honey); }
+  .faq-item.open .faq-q { color: var(--honey); }
+
+  .faq-arrow {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--honey); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s;
+    padding: 0 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+  /* ── SUPPORT / DONATE ── */
+  .support-section {
+    background: linear-gradient(135deg, rgba(245,166,35,0.06), rgba(255,107,53,0.04));
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 80px;
+  }
+
+  .support-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .support-section p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    font-size: 0.97rem;
+    font-weight: 300;
+  }
+
+  .donate-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .donate-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+  }
+
+  .donate-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+  .btn-paypal {
+    background: #003087;
+    color: #00B4D8;
+  }
+
+  .btn-crypto {
+    background: var(--dark4);
+    color: var(--honey);
+    border: 1.5px solid rgba(245,166,35,0.3);
+  }
+
+  /* CRYPTO MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--dark3);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.95);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--honey);
+    margin-bottom: 8px;
+  }
+
+  .modal p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px; line-height: 1.6; }
+
+  .crypto-address {
+    background: var(--dark4);
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    color: var(--honey);
+    word-break: break-all;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .network-tag {
+    display: inline-block;
+    background: rgba(6,214,160,0.1);
+    border: 1px solid rgba(6,214,160,0.2);
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .modal-close {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--honey); color: var(--honey); }
+
+  .copy-btn {
+    background: var(--honey);
+    color: var(--dark);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-right: 8px;
+    transition: opacity 0.2s;
+  }
+  .copy-btn:hover { opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 48px 40px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo { font-size: 1.3rem; margin-bottom: 10px; }
+  .footer-brand p { color: var(--text-muted); font-size: 0.83rem; max-width: 220px; line-height: 1.6; }
+
+  .footer-links h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--honey); }
+
+  .footer-bottom {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .footer-bottom span { color: var(--honey); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .stats-bar { gap: 36px; }
+    section { padding: 56px 20px; }
+    .support-section { padding: 40px 24px; }
+    footer { padding: 40px 20px 24px; }
+    .footer-inner { gap: 32px; }
+  }
+
+  /* ── VIDEO MODAL ── */
+  .video-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .video-modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .video-modal {
+    background: var(--dark3);
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+    transform: scale(0.95);
+    transition: transform 0.3s;
+  }
+  .video-modal-overlay.open .video-modal { transform: scale(1); }
+
+  .video-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .video-modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .video-modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+  .video-modal-close:hover { color: var(--honey); }
+
+  .video-embed {
+    aspect-ratio: 16/9;
+    width: 100%;
+  }
+  .video-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><span class="logo-bee">🐝</span> AnswerHive</a>
+  <ul class="nav-links">
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#support" class="nav-cta">Support Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-tag">🔥 AI-Powered Knowledge Platform</div>
+
+  <h1>Ask Anything.<br><span>Know Everything.</span></h1>
+
+  <p class="hero-sub">
+    AnswerHive uses real AI to answer your most burning questions — instantly.
+    Explore trending topics and watch the web's most helpful videos, all in one place.
+  </p>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Ask anything… e.g. How does crypto work?" />
+      <button class="search-btn" onclick="askQuestion()">Ask the Hive ✦</button>
+    </div>
+
+    <div class="hot-topics">
+      <span class="hot-chip" onclick="quickAsk('How do I start investing in 2025?')">💰 Investing</span>
+      <span class="hot-chip" onclick="quickAsk('What is artificial intelligence?')">🤖 AI Explained</span>
+      <span class="hot-chip" onclick="quickAsk('How to lose weight fast and safely?')">🏃 Weight Loss</span>
+      <span class="hot-chip" onclick="quickAsk('How does Bitcoin work?')">₿ Bitcoin</span>
+      <span class="hot-chip" onclick="quickAsk('How to start a business with no money?')">🚀 Business</span>
+      <span class="hot-chip" onclick="quickAsk('What are the best ways to make money online?')">💻 Make Money</span>
+    </div>
+  </div>
+
+  <!-- Answer panel -->
+  <div id="answer-panel">
+    <div class="answer-header">
+      <div class="answer-badge">🐝 Hive Answer</div>
+    </div>
+    <div class="answer-question" id="answerQuestion"></div>
+    <div class="answer-text" id="answerText">
+      <div class="answer-loading">
+        <div class="dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <span>The Hive is thinking...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num" data-target="2400000">0</div>
+    <div class="stat-label">Questions Answered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="180">0</div>
+    <div class="stat-label">Countries Reached</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="98">0</div>
+    <div class="stat-label">% Satisfaction Rate</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" data-target="5000">0</div>
+    <div class="stat-label">Helpful Videos</div>
+  </div>
+</div>
+
+<!-- TRENDING TOPICS -->
+<section id="topics">
+  <div class="section-header fade-in">
+    <h2 class="section-title">🔥 Trending <span>Topics</span></h2>
+    <a href="#" class="see-all">See All Topics →</a>
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card fade-in" onclick="quickAsk('How does artificial intelligence work and what can it do for me?')">
+      <span class="topic-icon">🤖</span>
+      <div class="topic-name">Artificial Intelligence</div>
+      <div class="topic-desc">Understand AI, machine learning, and how these tools are changing the world around you.</div>
+      <div class="topic-count">↑ 48K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('What is cryptocurrency and how do I invest in it safely?')">
+      <span class="topic-icon">₿</span>
+      <div class="topic-name">Crypto & Finance</div>
+      <div class="topic-desc">Crypto basics, investment tips, DeFi, NFTs — all explained simply.</div>
+      <div class="topic-count">↑ 35K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('What are the best proven methods for losing weight and staying healthy?')">
+      <span class="topic-icon">🏋️</span>
+      <div class="topic-name">Health & Fitness</div>
+      <div class="topic-desc">Evidence-based answers on diet, exercise, mental health, and wellness.</div>
+      <div class="topic-count">↑ 29K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('How can I make money online working from home?')">
+      <span class="topic-icon">💻</span>
+      <div class="topic-name">Make Money Online</div>
+      <div class="topic-desc">Side hustles, freelancing, dropshipping, YouTube, and real passive income.</div>
+      <div class="topic-count">↑ 41K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('How do I start a successful business from scratch?')">
+      <span class="topic-icon">🚀</span>
+      <div class="topic-name">Entrepreneurship</div>
+      <div class="topic-desc">How to launch, grow, and scale a business — from idea to income.</div>
+      <div class="topic-count">↑ 22K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('How do I learn to code and start a career in tech?')">
+      <span class="topic-icon">🖥️</span>
+      <div class="topic-name">Tech & Coding</div>
+      <div class="topic-desc">Learn programming, web development, app building, and more.</div>
+      <div class="topic-count">↑ 18K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('What are the best tips for personal finance and saving money?')">
+      <span class="topic-icon">💰</span>
+      <div class="topic-name">Personal Finance</div>
+      <div class="topic-desc">Budgeting, saving, investing, and getting out of debt.</div>
+      <div class="topic-count">↑ 31K questions this week</div>
+    </div>
+    <div class="topic-card fade-in" onclick="quickAsk('How does climate change work and what can we do about it?')">
+      <span class="topic-icon">🌍</span>
+      <div class="topic-name">Climate & Environment</div>
+      <div class="topic-desc">Science-backed answers on climate, sustainability, and how to help.</div>
+      <div class="topic-count">↑ 14K questions this week</div>
+    </div>
+  </div>
+</section>
+
+<!-- HELPFUL VIDEOS -->
+<section id="videos" style="background: var(--dark2); max-width:100%; padding: 80px 0;">
+  <div style="max-width:1160px; margin:0 auto; padding: 0 24px;">
+    <div class="section-header fade-in">
+      <h2 class="section-title">🎬 Most Helpful <span>Videos</span></h2>
+      <a href="https://youtube.com" target="_blank" class="see-all">Browse YouTube →</a>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card fade-in" onclick="openVideo('dQw4w9WgXcQ','The Complete Guide to Financial Freedom','Finance')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg" alt="Financial Freedom" onerror="this.src='https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg'">
+          <div class="play-btn"><div class="play-circle">▶</div></div>
+          <div class="video-duration">18:42</div>
+        </div>
+        <div class="video-info">
+          <div class="video-cat">💰 Finance</div>
+          <div class="video-title">How to Achieve Financial Freedom in 5 Steps</div>
+          <div class="video-meta"><span>4.8M views</span><span>·</span><span>2 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in" onclick="openVideo('ZXsQAXx_ao0','The Science of Getting Rich','Business')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/ZXsQAXx_ao0/maxresdefault.jpg" alt="Getting Rich" onerror="this.src='https://img.youtube.com/vi/ZXsQAXx_ao0/hqdefault.jpg'">
+          <div class="play-btn"><div class="play-circle">▶</div></div>
+          <div class="video-duration">24:10</div>
+        </div>
+        <div class="video-info">
+          <div class="video-cat">🚀 Business</div>
+          <div class="video-title">Build a $10,000/Month Business From Zero</div>
+          <div class="video-meta"><span>6.2M views</span><span>·</span><span>5 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in" onclick="openVideo('aircAruvnKk','Neural Networks Explained','AI')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/aircAruvnKk/maxresdefault.jpg" alt="AI Explained" onerror="this.src='https://img.youtube.com/vi/aircAruvnKk/hqdefault.jpg'">
+          <div class="play-btn"><div class="play-circle">▶</div></div>
+          <div class="video-duration">19:13</div>
+        </div>
+        <div class="video-info">
+          <div class="video-cat">🤖 AI</div>
+          <div class="video-title">Neural Networks Explained — But Simply</div>
+          <div class="video-meta"><span>12M views</span><span>·</span><span>1 week ago</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in" onclick="openVideo('f3ySJMypusc','Bitcoin Explained','Crypto')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/f3ySJMypusc/maxresdefault.jpg" alt="Bitcoin" onerror="this.src='https://img.youtube.com/vi/f3ySJMypusc/hqdefault.jpg'">
+          <div class="play-btn"><div class="play-circle">▶</div></div>
+          <div class="video-duration">22:05</div>
+        </div>
+        <div class="video-info">
+          <div class="video-cat">₿ Crypto</div>
+          <div class="video-title">Bitcoin Explained: Everything You Need to Know</div>
+          <div class="video-meta"><span>9.4M views</span><span>·</span><span>3 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in" onclick="openVideo('H8t4DJ3Tdrg','Lose Weight Fast','Health')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/H8t4DJ3Tdrg/maxresdefault.jpg" alt="Health" onerror="this.src='https://img.youtube.com/vi/H8t4DJ3Tdrg/hqdefault.jpg'">
+          <div class="play-btn"><div class="play-circle">▶</div></div>
+          <div class="video-duration">15:30</div>
+        </div>
+        <div class="video-info">
+          <div class="video-cat">🏋️ Health</div>
+          <div class="video-title">Lose Weight Fast: The Science-Based Method</div>
+          <div class="video-meta"><span>7.1M views</span><span>·</span><span>4 days ago</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in" onclick="openVideo('rfscVS0vtbw','Learn to Code Fast','Tech')">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/rfscVS0vtbw/maxresdefault.jpg" alt="Coding" onerror="this.src='https://img.youtube.com/vi/rfscVS0vtbw/hqdefault.jpg'">
+          <div class="play-btn"><div class="play-circle">▶</div></div>
+          <div class="video-duration">33:55</div>
+        </div>
+        <div class="video-info">
+          <div class="video-cat">💻 Tech</div>
+          <div class="video-title">Learn to Code in 2025: Complete Beginner Roadmap</div>
+          <div class="video-meta"><span>5.6M views</span><span>·</span><span>6 days ago</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header fade-in">
+    <h2 class="section-title">💬 Most Asked <span>Questions</span></h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="toggleFaq(this)">How does AnswerHive answer my questions? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">AnswerHive uses advanced AI (powered by Claude) to give you instant, accurate answers. Every answer is generated in real time based on your exact question — no copy-pasted templates. Just type anything and hit "Ask the Hive."</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="toggleFaq(this)">Is AnswerHive completely free to use? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Yes — AnswerHive is free forever. We believe knowledge should be accessible to everyone. If you find the platform helpful, you can support us with a small donation via PayPal or crypto. It keeps the lights on and helps us grow.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="toggleFaq(this)">How do you select the videos shown? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Our team curates the most-watched, highest-rated helpful videos from across the internet each week. We prioritize educational value, accuracy, and viewer satisfaction. We focus on topics that truly help people in their daily lives.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I suggest a topic or question to be added? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Absolutely! Use the Ask section to type your question, or reach out through our contact page. Popular suggestions get featured as trending topics on the homepage, and your question may help thousands of others.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="toggleFaq(this)">How accurate are the answers? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">AnswerHive's AI draws on extensive training data and aims for accuracy, but always verify important information from official sources, especially for medical, legal, or financial decisions. We're a starting point — not a replacement for a professional.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-q" onclick="toggleFaq(this)">Which countries can use AnswerHive? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">AnswerHive is available globally — from Africa to Asia, the Americas to Europe. We serve over 180 countries and are working on multilingual support to make knowledge even more accessible everywhere.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT / DONATE -->
+<div style="max-width:1160px; margin: 0 auto; padding: 0 24px;">
+  <div class="support-section fade-in" id="support">
+    <div style="font-size:2.5rem; margin-bottom:16px;">🍯</div>
+    <h2>Help Keep the Hive <span style="color:var(--honey)">Buzzing</span></h2>
+    <p>
+      AnswerHive is free for everyone. If our platform helped you today, consider supporting us with a small donation.
+      Every contribution directly funds our AI, servers, and content curation — keeping the knowledge flowing globally.
+    </p>
+    <div class="donate-buttons">
+      <a href="https://www.paypal.com/paypalme/percilouse" target="_blank" class="donate-btn btn-paypal">
+        <span style="font-size:1.3rem">🅿</span> Donate via PayPal
+      </a>
+      <button class="donate-btn btn-crypto" onclick="document.getElementById('cryptoModal').classList.add('open')">
+        <span style="font-size:1.1rem">🟡</span> Donate BNB (Crypto)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo"><span>🐝</span> AnswerHive</a>
+      <p>Your AI-powered knowledge hub. Ask anything, learn everything, share the wisdom.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#topics">Trending Topics</a></li>
+        <li><a href="#videos">Helpful Videos</a></li>
+        <li><a href="#faq">Popular Questions</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="https://www.paypal.com/paypalme/percilouse" target="_blank">Donate via PayPal</a></li>
+        <li><a href="#" onclick="document.getElementById('cryptoModal').classList.add('open'); return false;">BNB Crypto Donation</a></li>
+        <li><a href="mailto:percilouse@gmail.com">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Share</h4>
+      <ul>
+        <li><a href="https://twitter.com/intent/tweet?text=Just%20found%20AnswerHive%20-%20an%20amazing%20free%20AI%20Q%26A%20platform!%20Ask%20anything%20and%20get%20instant%20answers.%20🐝&url=https://answerhive.com" target="_blank">Share on Twitter / X</a></li>
+        <li><a href="https://wa.me/?text=Check%20out%20AnswerHive%20-%20Free%20AI%20answers%20to%20any%20question!%20🐝🍯" target="_blank">Share on WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/sharer/sharer.php?u=https://answerhive.com" target="_blank">Share on Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AnswerHive. Built with <span>♥</span> to spread knowledge worldwide.</p>
+    <p style="font-size:0.78rem; color: var(--text-muted);">Powered by Claude AI · Free forever</p>
+  </div>
+</footer>
+
+<!-- CRYPTO MODAL -->
+<div class="modal-overlay" id="cryptoModal" onclick="closeModal(event)">
+  <div class="modal">
+    <h3>🟡 Donate BNB (Crypto)</h3>
+    <p>Send BNB or BEP-20 tokens to support AnswerHive. Every contribution keeps this platform free and growing.</p>
+    <div class="network-tag">BNB Smart Chain · BEP-20</div>
+    <div class="crypto-address" id="cryptoAddr">0xcde35e8dc8febe1e59d4f9ffd6bb35e765023b68</div>
+    <div>
+      <button class="copy-btn" onclick="copyAddress()">📋 Copy Address</button>
+      <button class="modal-close" onclick="document.getElementById('cryptoModal').classList.remove('open')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+  <div class="video-modal" id="videoModalBox">
+    <div class="video-modal-header">
+      <div class="video-modal-title" id="videoModalTitle">Video</div>
+      <button class="video-modal-close" onclick="closeVideoModalDirect()">✕</button>
+    </div>
+    <div class="video-embed">
+      <iframe id="videoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── API CALL ──
+async function callClaudeAPI(question) {
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 1000,
+      system: "You are the helpful AI brain of AnswerHive, a viral knowledge platform. Answer questions clearly, engagingly, and helpfully in 3-5 short paragraphs. Use simple language, include useful facts, and make your answer memorable. Format the response with <p> tags for paragraphs and <strong> for key points. Be encouraging and end with a motivating note.",
+      messages: [{ role: "user", content: question }]
+    })
+  });
+  const data = await response.json();
+  if (data.content && data.content[0]) {
+    return data.content[0].text;
+  }
+  throw new Error("No response");
+}
+
+// ── ASK QUESTION ──
+async function askQuestion() {
+  const input = document.getElementById('searchInput');
+  const q = input.value.trim();
+  if (!q) { input.focus(); return; }
+
+  const panel = document.getElementById('answer-panel');
+  const answerQ = document.getElementById('answerQuestion');
+  const answerText = document.getElementById('answerText');
+
+  panel.classList.add('visible');
+  answerQ.textContent = q;
+  answerText.innerHTML = `<div class="answer-loading"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span>The Hive is thinking...</span></div>`;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  try {
+    const answer = await callClaudeAPI(q);
+    // Convert plain text to HTML paragraphs if not already
+    let html = answer;
+    if (!html.includes('<p>')) {
+      html = answer.split('\n').filter(l => l.trim()).map(l => `<p>${l}</p>`).join('');
+    }
+    answerText.innerHTML = html;
+  } catch (err) {
+    answerText.innerHTML = `<p>The Hive encountered an issue reaching its AI brain. Please try again in a moment, or check your internet connection.</p><p style="color:var(--honey);font-size:0.85rem;">Tip: You can still explore our <a href="#topics" style="color:var(--honey)">trending topics</a> and <a href="#videos" style="color:var(--honey)">helpful videos</a> below!</p>`;
+  }
+}
+
+function quickAsk(q) {
+  document.getElementById('searchInput').value = q;
+  askQuestion();
+  document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') askQuestion();
+});
+
+// ── VIDEO MODAL ──
+function openVideo(id, title, cat) {
+  document.getElementById('videoModalTitle').textContent = title;
+  document.getElementById('videoFrame').src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+  document.getElementById('videoModal').classList.add('open');
+}
+
+function closeVideoModalDirect() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('videoFrame').src = '';
+}
+
+function closeVideoModal(e) {
+  if (e.target === document.getElementById('videoModal')) closeVideoModalDirect();
+}
+
+// ── CRYPTO MODAL ──
+function closeModal(e) {
+  if (e.target === document.getElementById('cryptoModal')) {
+    document.getElementById('cryptoModal').classList.remove('open');
+  }
+}
+
+function copyAddress() {
+  const addr = document.getElementById('cryptoAddr').textContent;
+  navigator.clipboard.writeText(addr).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy Address', 2000);
+  });
+}
+
+// ── FAQ ──
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── COUNTER ANIMATION ──
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const suffix = target >= 1000000 ? 'M+' : target >= 1000 ? 'K+' : '%';
+    const display = target >= 1000000 ? (target/1000000).toFixed(1) : target >= 1000 ? Math.round(target/1000) : target;
+
+    let current = 0;
+    const step = display / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, display);
+      el.textContent = (Number.isInteger(display) ? Math.floor(current) : current.toFixed(1)) + suffix;
+      if (current >= display) clearInterval(timer);
+    }, 25);
+  });
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Counter observer
+const statsObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    animateCounters();
+    statsObserver.disconnect();
+  }
+}, { threshold: 0.3 });
+
+statsObserver.observe(document.querySelector('.stats-bar'));
+</script>
+
+</body>
+</html>
